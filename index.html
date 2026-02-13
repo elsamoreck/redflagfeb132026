@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot Dealbreakers Early</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(42px, 9vw, 95px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 620px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Flag Sections */
+        .flag {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .flag-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .flag-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .flag-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .flag-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .flag-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .flag-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .flag h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .flag p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .flag strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .flag em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Signs Box */
+        .signs-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .signs-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .signs-content {
+            padding: 20px 26px 26px;
+        }
+
+        .signs-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .signs-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .signs-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .signs-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Action Box */
+        .action-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .action-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .action-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .flag-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>PROTECT YOUR TIME</span>
+        </div>
+        <h1><span class="accent">SPOT<br>DEALBREAKERS<br>EARLY</span></h1>
+        <p class="hero-sub">Stop wasting months on wrong women. Three red flags that appear within the first week—catch them immediately and exit before investing serious time.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You ignore red flags hoping they'll disappear. She shows clear signs of low interest, disrespect, or incompatibility in the first week—but you rationalize it away. "She's just busy." "Maybe she's testing me." "It's probably nothing." Then three months later you're shocked when the relationship implodes from the exact issues that were obvious on day three. This willful blindness wastes your most valuable resource: time you'll never get back.</p>
+            <p>These three dealbreakers show up within the first week of knowing someone. They predict failure with near certainty if you ignore them. Learning to spot these red flags immediately and exit ruthlessly protects your time and emotional energy from doomed situations. When you enforce dealbreakers early, you stop wasting months on women who were never going to work out. This is how you protect your life from low-quality people who reveal their true nature within days if you're actually paying attention.</p>
+        </section>
+
+        <section class="flag">
+            <div class="flag-bg">01</div>
+            <div class="flag-content">
+                <div class="flag-header">
+                    <div class="flag-num"><span>01</span></div>
+                    <span class="flag-tag">RED FLAG ONE</span>
+                </div>
+                <h2>INCONSISTENT EFFORT—HOT THEN COLD, ENGAGED THEN DISTANT</h2>
+                <p>She's super engaged one day, then distant the next. Texts you enthusiastically Monday, takes two days to respond Wednesday. Plans a date then suddenly "gets busy." <strong>This hot-cold pattern in the first week is a dealbreaker that predicts exhausting inconsistency if you continue.</strong></p>
+                <p>Most men rationalize this away. "Maybe she's actually busy." "She's probably just stressed." The truth is simpler: when women are genuinely interested, they're consistent. <em>Early inconsistency means low interest disguised as mixed signals. If she can't maintain basic consistency in week one, she never will. This pattern only gets worse.</em></p>
+                <p>The key insight: effort consistency is the clearest interest indicator. Women make time for men they want. They don't suddenly disappear or go cold. Early inconsistency isn't a test or a phase—it's her showing you exactly who she is. Believe it and exit immediately.</p>
+                <div class="signs-box">
+                    <h3>WARNING SIGNS THAT TRIGGER IMMEDIATE EXIT</h3>
+                    <div class="signs-content">
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Response time varies wildly: 20 minutes one day, 8 hours the next, with no pattern or explanation.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Engagement quality fluctuates: long enthusiastic messages followed by one-word responses for no clear reason.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Availability unpredictable: agrees to plans enthusiastically then suddenly "gets busy" without suggesting alternatives.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Interest level swings: super flirty and engaged, then pulls back and acts distant within same week.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>You can't predict her response: sometimes she's warm, sometimes cold, no consistency in how she engages.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>If you see this pattern by day 5—it's permanent. Exit immediately before wasting more time.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>WHAT TO DO IMMEDIATELY</h3>
+                    <p>First sign of hot-cold behavior within the first week: stop investing immediately. Send one message: "I need consistency. If you're interested, show it. If not, no hard feelings." Then go silent. If she doesn't immediately course-correct with sustained effort, delete and move on. Never waste time hoping inconsistent people will become consistent—they won't.</p>
+                </div>
+            </div>
+        </flag>
+
+        <section class="flag">
+            <div class="flag-bg">02</div>
+            <div class="flag-content">
+                <div class="flag-header">
+                    <div class="flag-num"><span>02</span></div>
+                    <span class="flag-tag">RED FLAG TWO</span>
+                </div>
+                <h2>DISRESPECT IN ANY FORM—RUDENESS, DISMISSIVENESS, OR TESTING</h2>
+                <p>She's subtly rude to waitstaff. She dismisses your opinions. She "tests" you through disrespectful comments or behavior. <strong>Any form of disrespect in the first week—no matter how small—is a dealbreaker that predicts worse treatment if you tolerate it.</strong></p>
+                <p>Most men make excuses. "Maybe she's having a bad day." "She's probably just joking." The reality: how someone treats you at their best in week one is the floor, not the ceiling. <em>If she shows any disrespect when trying to impress you, imagine how she'll treat you when comfortable. This only escalates.</em></p>
+                <p>The pattern is clear: people who respect you show it from day one. They don't test boundaries, make rude comments, or dismiss you—even playfully. Early disrespect isn't something to overcome—it's data telling you this person doesn't respect you. Walk immediately.</p>
+                <div class="signs-box">
+                    <h3>WARNING SIGNS THAT TRIGGER IMMEDIATE EXIT</h3>
+                    <div class="signs-content">
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Rude to service workers: waitstaff, bartenders, retail workers. How she treats them predicts your future.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Dismisses your opinions or interests: "That's stupid" or eye rolls when you share something you care about.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>"Tests" you through disrespect: deliberately rude comments to see how you react, boundary-pushing behavior.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Makes you the punchline: constant jokes at your expense that aren't actually funny, just thinly veiled insults.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Shows up late without apology or explanation: your time doesn't matter, proven through actions not words.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Any disrespect in week one is grounds for immediate permanent exit. Zero tolerance. No second chances.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>WHAT TO DO IMMEDIATELY</h3>
+                    <p>First instance of disrespect—doesn't matter how small: "I don't tolerate disrespect. We're done." Then block and delete. Never explain, never give second chances, never rationalize away disrespect. People who respect you show it immediately and consistently. Anyone who disrespects you in week one when trying to impress you will only get worse. Protect yourself by walking immediately.</p>
+                </div>
+            </div>
+        </flag>
+
+        <section class="flag">
+            <div class="flag-bg">03</div>
+            <div class="flag-content">
+                <div class="flag-header">
+                    <div class="flag-num"><span>03</span></div>
+                    <span class="flag-tag">RED FLAG THREE</span>
+                </div>
+                <h2>INVESTMENT IMBALANCE—YOU DO ALL THE WORK WHILE SHE DOES NOTHING</h2>
+                <p>You initiate every conversation. You plan every date. You drive all the effort while she just shows up—maybe. <strong>Massive investment imbalance in the first week is a dealbreaker that predicts one-sided exhausting relationships if you continue.</strong></p>
+                <p>Most men convince themselves this will balance out. "She's shy." "She's traditional." "Once she gets comfortable she'll invest more." This never happens. <em>If she's not investing real effort in week one when trying to win you over, she never will. The imbalance only grows as she gets more comfortable taking without giving.</em></p>
+                <p>The principle is simple: healthy relationships require mutual investment from day one. If you're doing 80% of the work in week one, you'll be doing 95% by month three. Cut your losses immediately when investment imbalance appears early. She's showing you she won't invest—believe her.</p>
+                <div class="signs-box">
+                    <h3>WARNING SIGNS THAT TRIGGER IMMEDIATE EXIT</h3>
+                    <div class="signs-content">
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>You initiate 80%+ of conversations: she never texts first, rarely asks questions, makes you do all conversational work.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>She contributes nothing to planning: expects you to decide everything—time, place, activity—with zero input.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>One-word responses with no follow-up: "yeah," "lol," "cool" with zero questions or effort to continue conversation.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Never suggests plans or ideas: you propose everything, she just says yes or no but offers nothing proactively.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>Shows zero curiosity about you: doesn't ask questions, doesn't remember details, all conversations center on her.</p>
+                        </div>
+                        <div class="signs-item">
+                            <div class="bullet">✓</div>
+                            <p>If by day 7 you're doing 70%+ of the work—cut her off immediately. This imbalance is permanent.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <h3>WHAT TO DO IMMEDIATELY</h3>
+                    <p>By day 5, if you're initiating most conversations and doing all planning: stop initiating completely. If she doesn't pick up the slack within 48 hours by initiating and contributing real effort, she never will. Delete and move on without explanation. Never try to convince someone to invest in you. Quality women invest from day one because they want to. Low-effort women never will.</p>
+                </div>
+            </div>
+        </flag>
+
+        <div class="bottom-block">
+            <p>Three dealbreakers that show up within the first week. Inconsistent effort—hot then cold, engaged then distant, unpredictable availability and interest that only gets worse. Disrespect in any form—rudeness to others, dismissiveness, testing through boundary violations, any disrespect when trying to impress you. Investment imbalance—you do all initiating and planning, she contributes zero effort, massive imbalance that becomes permanent. Spot these within days. Exit immediately. Protect your time from people showing you exactly who they are.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Protect Your Time and Energy?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that teaches you to recognize quality women and walk away from dealbreakers instantly.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
